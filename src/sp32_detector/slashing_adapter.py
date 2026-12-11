@@ -9,10 +9,14 @@ def build_recommendation(
     config: DetectorConfig,
 ) -> tuple[str, SlashingRecommendation]:
     """Map behavioral signals to (severity, SlashingRecommendation) for SP08 or SP20."""
+    critical_divergence = min(1.0, max(0.70, config.divergence_threshold + 0.15))
     if (
         signals.evidence_mismatch_rate >= config.evidence_mismatch_threshold
         or (signals.collusion_score >= config.collusion_threshold and bool(signals.colluding_peers))
-        or signals.vote_evidence_divergence >= 0.70
+        or (
+            signals.vote_evidence_divergence >= config.divergence_threshold
+            and signals.vote_evidence_divergence >= critical_divergence
+        )
     ):
         return (
             "CRITICAL",

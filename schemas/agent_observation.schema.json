@@ -28,6 +28,11 @@
     "consensus_outcome": { "type": "string", "enum": ["CONFIRM", "REJECT"] },
     "response_time_ms": { "type": "number", "minimum": 0 },
     "submitted_at": { "type": "number", "minimum": 0 },
-    "vote_confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+    "vote_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Optional agent self-reported confidence in [0, 1], reserved for Week 2 calibration."
+    }
   }
 }

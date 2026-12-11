@@ -7,11 +7,17 @@ from .models import AgentObservation
 
 
 def vote_evidence_divergence(window: Sequence[AgentObservation]) -> tuple[float, float]:
-    """Return (vote_divergence_rate, evidence_mismatch_rate) in [0.0, 1.0]."""
+    """Return (vote_divergence_rate, evidence_mismatch_rate) in [0.0, 1.0].
+
+    ABSTAIN votes are excluded from active wrong votes in v1.0.0 so abstention
+    is not misclassified as an adversarial wrong vote.
+    """
     if not window:
         return 0.0, 0.0
     n = len(window)
-    vote_wrong = sum(1 for obs in window if obs.vote != obs.consensus_outcome)
+    vote_wrong = sum(
+        1 for obs in window if obs.vote != "ABSTAIN" and obs.vote != obs.consensus_outcome
+    )
     ev_wrong = sum(1 for obs in window if obs.evidence_digest != obs.expected_evidence_digest)
     return vote_wrong / n, ev_wrong / n
 
@@ -30,7 +36,7 @@ def pairwise_collusion(
     min_shared_alerts: int,
     threshold: float,
 ) -> tuple[float, list[str]]:
-    """Measure synchronized wrong voting with peers over overlapping alerts.
+    """Measure synchronized active wrong voting with peers over overlapping alerts.
 
     Returns (max_collusion_score, sorted_list_of_colluding_peers).
     """
@@ -51,7 +57,12 @@ def pairwise_collusion(
         for aid in shared_ids:
             a = mine[aid]
             b = peer_map[aid]
-            if a.vote == b.vote and a.vote != a.consensus_outcome:
+            if (
+                a.vote != "ABSTAIN"
+                and a.vote == b.vote
+                and a.vote != a.consensus_outcome
+                and b.vote != b.consensus_outcome
+            ):
                 joint_wrong += 1
         score = joint_wrong / len(shared_ids)
         if score > max_score:

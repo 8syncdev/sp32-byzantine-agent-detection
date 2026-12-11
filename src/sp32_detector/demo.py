@@ -37,6 +37,7 @@ def run_simulation(num_alerts: int = 20, seed: int = 42) -> dict:
         expected_digest = _sha256(f"evidence:{alert_id}")
         forged_digest = _sha256(f"forged:{alert_id}")
 
+        round_obs: list[AgentObservation] = []
         for agent_id, role in roles.items():
             vote = truth
             ev_digest = expected_digest
@@ -55,18 +56,20 @@ def run_simulation(num_alerts: int = 20, seed: int = 42) -> dict:
                 if r % 4 != 3:
                     vote = wrong
 
-            obs = AgentObservation(
-                alert_id=alert_id,
-                round_index=r,
-                agent_id=agent_id,
-                vote=vote,
-                evidence_digest=ev_digest,
-                expected_evidence_digest=expected_digest,
-                consensus_outcome=truth,
-                response_time_ms=delay_ms,
-                submitted_at=1797000000.0 + r * 2.0 + delay_ms / 1000.0,
+            round_obs.append(
+                AgentObservation(
+                    alert_id=alert_id,
+                    round_index=r,
+                    agent_id=agent_id,
+                    vote=vote,
+                    evidence_digest=ev_digest,
+                    expected_evidence_digest=expected_digest,
+                    consensus_outcome=truth,
+                    response_time_ms=delay_ms,
+                    submitted_at=1797000000.0 + r * 2.0 + delay_ms / 1000.0,
+                )
             )
-            detector.observe(obs)
+        detector.observe_round(round_obs)
 
     honest_ids = [aid for aid, role in roles.items() if role.startswith("honest")]
     byz_ids = [aid for aid, role in roles.items() if role.startswith("byzantine")]
@@ -75,6 +78,7 @@ def run_simulation(num_alerts: int = 20, seed: int = 42) -> dict:
 
     return {
         "num_alerts": num_alerts,
+        "seed": seed,
         "roles": roles,
         "flagged": detector.flagged_agents,
         "false_positives": false_positives,
@@ -84,7 +88,7 @@ def run_simulation(num_alerts: int = 20, seed: int = 42) -> dict:
 
 def main() -> None:
     res = run_simulation()
-    print(f"SP32 Simulation ({res['num_alerts']} alerts, seed=42)")
+    print(f"SP32 Simulation ({res['num_alerts']} alerts, seed={res['seed']})")
     print("AGENT            | ROLE               | FLAGGED | LATENCY (alerts) | SEVERITY | TARGET")
     for aid, role in res["roles"].items():
         flag = res["flagged"].get(aid)

@@ -48,6 +48,28 @@ class DetectorConfig:
     collusion_threshold: float = 0.50
     schema_version: str = SCHEMA_VERSION
 
+    def __post_init__(self) -> None:
+        if self.window_size < 4:
+            raise ValueError("window_size must be >= 4")
+        if self.min_alerts_before_flag < 3:
+            raise ValueError("min_alerts_before_flag must be >= 3")
+        if self.min_alerts_before_flag > self.window_size:
+            raise ValueError("min_alerts_before_flag must be <= window_size")
+        for name in (
+            "divergence_threshold",
+            "evidence_mismatch_threshold",
+            "honest_error_tolerance",
+            "timing_anomaly_ratio_threshold",
+            "collusion_threshold",
+        ):
+            val = getattr(self, name)
+            if not (0.0 <= val <= 1.0):
+                raise ValueError(f"{name} must be in [0.0, 1.0]")
+        if self.honest_error_tolerance >= self.divergence_threshold:
+            raise ValueError("honest_error_tolerance must be < divergence_threshold")
+        if self.timing_delay_limit_ms <= 0:
+            raise ValueError("timing_delay_limit_ms must be > 0")
+
     def to_dict(self) -> dict:
         return {
             "schema_version": self.schema_version,

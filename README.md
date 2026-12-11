@@ -1,6 +1,6 @@
 # SP32: Byzantine Agent Detection [WP7, EXT]
 
-Sub-project repository for **SP32 (Byzantine agent detection)** in the AgentChain-Sec Master capstone (HCMUTE, 2026-2027).
+Sub-project repository for SP32 (Byzantine agent detection) in the AgentChain-Sec Master capstone (HCMUTE, 2026-2027).
 
 - Student: Nguyen Phuong Anh Tu (`2611328`, Class `KMT26A`)
 - GitHub: `8syncdev`
@@ -10,16 +10,17 @@ This public repository holds the Week 1 (M1) design document, frozen JSON schema
 
 ## Layout
 
-- `docs/design.md`: threat model, honest-but-wrong guard, frozen interface notes, and 5-week plan.
+- `docs/design.md`: threat model, signal formulas, honest-but-wrong guard, severity table, and 5-week plan.
+- `docs/weekly_report_w1.md`: Week 1 progress report.
 - `schemas/`: frozen JSON Schema Draft 2020-12 files (`agent_observation`, `byzantine_flag`, `detector_config`).
-- `src/sp32_detector/`: core models, behavioral signal calculators, sliding-window detector, SP08/SP20 adapter, and CLI simulation demo.
-- `tests/`: schema validation tests and behavioral detection tests (detection latency and false-positive control).
-- `.github/workflows/ci.yml`: automated GitHub Actions check running `pytest` and the demo script.
+- `src/sp32_detector/`: core models, behavioral signals, sliding-window detector (`observe` and `observe_round`), SP08/SP20 adapter, and CLI simulation demo.
+- `tests/`: schema validation tests and behavioral tests covering detection latency, honest-but-wrong false-positive control, `ABSTAIN`, duplicate replay suppression, and config invariants.
+- `.github/workflows/ci.yml`: automated GitHub Actions check running `pytest` and the simulation demo.
 
-## Running Locally
+## Running locally
 
 ```bash
-python -m pip install pytest jsonschema
-PYTHONPATH=src pytest -v
-PYTHONPATH=src python -m sp32_detector.demo
+python -m pip install -e ".[dev]"
+pytest -v
+python -m sp32_detector.demo
 ```

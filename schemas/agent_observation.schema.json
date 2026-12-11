@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentchain-sec.local/schemas/sp32/agent_observation.schema.json",
+  "title": "AgentObservation",
+  "description": "Single vote and evidence observation emitted by an agent on an alert round (input from SP02/SP05/SP11/SP37).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "alert_id",
+    "round_index",
+    "agent_id",
+    "vote",
+    "evidence_digest",
+    "expected_evidence_digest",
+    "consensus_outcome",
+    "response_time_ms",
+    "submitted_at"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "alert_id": { "type": "string", "minLength": 1 },
+    "round_index": { "type": "integer", "minimum": 0 },
+    "agent_id": { "type": "string", "minLength": 1 },
+    "vote": { "type": "string", "enum": ["CONFIRM", "REJECT", "ABSTAIN"] },
+    "evidence_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "expected_evidence_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "consensus_outcome": { "type": "string", "enum": ["CONFIRM", "REJECT"] },
+    "response_time_ms": { "type": "number", "minimum": 0 },
+    "submitted_at": { "type": "number", "minimum": 0 },
+    "vote_confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+  }
+}

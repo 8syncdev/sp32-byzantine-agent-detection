@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentchain-sec.local/schemas/sp32/detector_config.schema.json",
+  "title": "DetectorConfig",
+  "description": "Threshold and false-positive control settings for SP32 ByzantineAgentDetector.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "window_size",
+    "min_alerts_before_flag",
+    "divergence_threshold",
+    "evidence_mismatch_threshold",
+    "honest_error_tolerance",
+    "timing_delay_limit_ms",
+    "timing_anomaly_ratio_threshold",
+    "collusion_threshold"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "window_size": { "type": "integer", "minimum": 4 },
+    "min_alerts_before_flag": { "type": "integer", "minimum": 3 },
+    "divergence_threshold": { "type": "number", "minimum": 0, "maximum": 1 },
+    "evidence_mismatch_threshold": { "type": "number", "minimum": 0, "maximum": 1 },
+    "honest_error_tolerance": { "type": "number", "minimum": 0, "maximum": 1 },
+    "timing_delay_limit_ms": { "type": "number", "exclusiveMinimum": 0 },
+    "timing_anomaly_ratio_threshold": { "type": "number", "minimum": 0, "maximum": 1 },
+    "collusion_threshold": { "type": "number", "minimum": 0, "maximum": 1 }
+  }
+}

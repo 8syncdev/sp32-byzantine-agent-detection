@@ -1,26 +1,27 @@
 # SP32: Byzantine Agent Detection [WP7, EXT]
 
-Sub-project repository for SP32 (Byzantine agent detection) in the AgentChain-Sec Master capstone (HCMUTE, 2026-2027).
+Sub-project `SP32` in the AgentChain-Sec course project (`phunghx/BlockChain`).
+Monitors analyst voting rounds over a sliding window to detect Byzantine agents (vote-evidence divergence, forged evidence digests, equivocation, timing anomalies, pairwise collusion, and persistent `ABSTAIN` withholding) while guarding against false positives on honest-but-wrong agents.
 
-- Student: Nguyen Phuong Anh Tu (`2611328`, Class `KMT26A`)
-- GitHub: `8syncdev`
-- Supervisor: Dr. Huynh Xuan Phung
+## Project Structure
 
-This public repository holds the Week 1 (M1) design document, frozen JSON schemas, Python detector skeleton, unit tests, and simulation demo while waiting for collaborator access to the private course repository (`phunghx/BlockChain`). Once access is granted, the same component will be submitted via branch `sp32-nguyen-phuong-anh-tu`.
+- `docs/design.md`: threat model, signals, thresholds, and integration contract with SP08/SP20.
+- `schemas/`: frozen v1.0.0 JSON Schema Draft 2020-12 definitions (`agent_observation`, `detector_config`, `byzantine_flag`).
+- `src/sp32_detector/`:
+  - `models.py`, `signals.py`, `detector.py`, `slashing_adapter.py`: core detector and SP08/SP20 payload adapters.
+  - `demo.py`: deterministic 20-alert baseline simulation.
+  - `week06_adapter.py`: integration runner over `labs/week06/data/flows.csv` and Week 6 analyst roles.
+  - `benchmark_w2.py`: Week 2 benchmarks (noise FPR sweep, latency distribution across 30 seeds, 20,000-observation load test).
+- `tests/`: 23 automated unit, schema, Week 2 upgrade, and Week 6 integration tests.
+- `reports/week2.md` & `evidence/week2/`: Week 2 progress report with hours table and reproducible run logs.
 
-## Layout
-
-- `docs/design.md`: threat model, signal formulas, honest-but-wrong guard, severity table, and 5-week plan.
-- `docs/weekly_report_w1.md`: Week 1 progress report.
-- `schemas/`: frozen JSON Schema Draft 2020-12 files (`agent_observation`, `byzantine_flag`, `detector_config`).
-- `src/sp32_detector/`: core models, behavioral signals, sliding-window detector (`observe` and `observe_round`), SP08/SP20 adapter, and CLI simulation demo.
-- `tests/`: schema validation tests and behavioral tests covering detection latency, honest-but-wrong false-positive control, `ABSTAIN`, duplicate replay suppression, and config invariants.
-- `.github/workflows/ci.yml`: automated GitHub Actions check running `pytest` and the simulation demo.
-
-## Running locally
+## Quick Start
 
 ```bash
-python -m pip install -e ".[dev]"
-pytest -v
+cd subprojects/sp32-byzantine-agent-detection
+pip install -e ".[dev]"
+python -m pytest -v
 python -m sp32_detector.demo
+python -m sp32_detector.week06_adapter
+python -m sp32_detector.benchmark_w2
 ```

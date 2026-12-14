@@ -1,0 +1,24 @@
+{
+  "used_repo_flows_csv": true,
+  "alerts_processed": 8,
+  "flagged_agents": [
+    "analyst-x"
+  ],
+  "detection_latency": {
+    "analyst-x": 5
+  },
+  "honest_false_positives": [],
+  "sp08_payloads": {
+    "analyst-x": {
+      "agent_did": "did:web:univ-d.example#analyst-x",
+      "outcome": "ByzantineVote",
+      "outcome_index": 2,
+      "delta_bp": -3500,
+      "slash_fraction": 0.25,
+      "target_subproject": "SP20",
+      "ref": "0xe71a6f8ff55ca0b37d1be6b9ccd4a02178d2634418db1d4984e3096e1654adbe",
+      "flag_id": "SP32-FLAG-0001",
+      "severity": "CRITICAL"
+    }
+  }
+}

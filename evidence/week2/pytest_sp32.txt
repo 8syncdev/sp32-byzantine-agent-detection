@@ -1,0 +1,33 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\scoop\persist\uv\cache\builds-v0\.tmptWREMv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Projects\learn\phunghx-BlockChain\subprojects\sp32-byzantine-agent-detection
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 23 items
+
+tests/test_detector.py::test_planted_byzantine_liar_flagged_within_n_alerts PASSED [  4%]
+tests/test_detector.py::test_honest_but_wrong_agent_not_flagged PASSED   [  8%]
+tests/test_detector.py::test_timing_staller_triggers_sp08_reputation_penalty PASSED [ 13%]
+tests/test_detector.py::test_high_severity_divergence_without_forged_evidence_or_collusion PASSED [ 17%]
+tests/test_detector.py::test_colluding_pair_detected_symmetrically_via_observe_round PASSED [ 21%]
+tests/test_detector.py::test_pure_collusion_below_divergence_threshold_is_order_independent PASSED [ 26%]
+tests/test_detector.py::test_abstain_votes_not_treated_as_wrong_or_collusion PASSED [ 30%]
+tests/test_detector.py::test_duplicate_alert_replay_is_ignored PASSED    [ 34%]
+tests/test_detector.py::test_sliding_window_evicts_old_honest_rounds_on_delayed_attack PASSED [ 39%]
+tests/test_detector.py::test_invalid_detector_config_rejected PASSED     [ 43%]
+tests/test_detector.py::test_custom_divergence_threshold_does_not_escalate_timing_to_critical PASSED [ 47%]
+tests/test_detector.py::test_full_simulation_zero_false_positives_and_all_byzantine_caught PASSED [ 52%]
+tests/test_schemas.py::test_detector_config_schema_valid_and_rejects_bad PASSED [ 56%]
+tests/test_schemas.py::test_agent_observation_schema_valid_and_rejects_bad PASSED [ 60%]
+tests/test_schemas.py::test_byzantine_flag_schema_matches_emitted_output PASSED [ 65%]
+tests/test_week2_upgrades.py::test_equivocation_conflicting_vote_flags_immediately_and_matches_schema PASSED [ 69%]
+tests/test_week2_upgrades.py::test_identical_duplicate_is_ignored_not_equivocation PASSED [ 73%]
+tests/test_week2_upgrades.py::test_persistent_abstain_withholding_flagged_while_occasional_abstain_is_safe PASSED [ 78%]
+tests/test_week2_upgrades.py::test_on_off_attacker_caught_after_switching_to_malicious_phase PASSED [ 82%]
+tests/test_week2_upgrades.py::test_late_joiner_honest_not_flagged_and_late_joiner_byzantine_caught PASSED [ 86%]
+tests/test_week2_upgrades.py::test_sp08_update_payload_conforms_to_shared_convention PASSED [ 91%]
+tests/test_week2_upgrades.py::test_week06_agentchain_integration_flags_compromised_analyst_only PASSED [ 95%]
+tests/test_week2_upgrades.py::test_benchmark_runners_fast_sanity PASSED  [100%]
+
+============================= 23 passed in 0.26s ==============================

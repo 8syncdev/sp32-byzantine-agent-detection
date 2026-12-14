@@ -1,7 +1,9 @@
 """Adapter translating SP32 signal scores into SP08/SP20 reputation and slashing payloads."""
 from __future__ import annotations
 
-from .models import DetectorConfig, SignalBreakdown, SlashingRecommendation
+import hashlib
+
+from .models import ByzantineFlag, DetectorConfig, SignalBreakdown, SlashingRecommendation
 
 
 def build_recommendation(
@@ -48,3 +50,33 @@ def build_recommendation(
             slash_fraction=0.0,
         ),
     )
+
+
+def to_sp08_update_payload(
+    flag: ByzantineFlag,
+    agent_did: str | None = None,
+    ref_hash: str | None = None,
+) -> dict:
+    """Format an SP32 ByzantineFlag for SP08's IReputation.update (ByzantineVote outcome).
+
+    Follows the shared framework ReputationEvent and SP08 PR #1 schema conventions:
+    - outcome matches IReputation.Outcome.ByzantineVote (index 2)
+    - delta_bp converts percentage-style reputation_delta into basis points (-10000..0)
+    - ref is a 0x-prefixed 32-byte digest referencing the flag and alert
+    """
+    did = agent_did or f"did:web:agentchain.example#{flag.agent_id}"
+    if ref_hash is None:
+        raw = f"{flag.flag_id}:{flag.agent_id}:{flag.detected_at_alert}".encode()
+        ref_hash = "0x" + hashlib.sha256(raw).hexdigest()
+    delta_bp = max(-10000, min(0, int(round(flag.recommended_action.reputation_delta * 100))))
+    return {
+        "agent_did": did,
+        "outcome": "ByzantineVote",
+        "outcome_index": 2,
+        "delta_bp": delta_bp,
+        "slash_fraction": flag.recommended_action.slash_fraction,
+        "target_subproject": flag.recommended_action.target_subproject,
+        "ref": ref_hash,
+        "flag_id": flag.flag_id,
+        "severity": flag.severity,
+    }

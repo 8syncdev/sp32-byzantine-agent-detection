@@ -10,7 +10,7 @@ def vote_evidence_divergence(window: Sequence[AgentObservation]) -> tuple[float,
     """Return (vote_divergence_rate, evidence_mismatch_rate) in [0.0, 1.0].
 
     ABSTAIN votes are excluded from active wrong votes in v1.0.0 so abstention
-    is not misclassified as an adversarial wrong vote.
+    is tracked separately via abstain_rate rather than conflated with active lying.
     """
     if not window:
         return 0.0, 0.0
@@ -20,6 +20,13 @@ def vote_evidence_divergence(window: Sequence[AgentObservation]) -> tuple[float,
     )
     ev_wrong = sum(1 for obs in window if obs.evidence_digest != obs.expected_evidence_digest)
     return vote_wrong / n, ev_wrong / n
+
+
+def abstain_rate(window: Sequence[AgentObservation]) -> float:
+    """Return fraction of observations in the window where the agent abstained."""
+    if not window:
+        return 0.0
+    return sum(1 for obs in window if obs.vote == "ABSTAIN") / len(window)
 
 
 def timing_anomaly_ratio(window: Sequence[AgentObservation], limit_ms: float) -> float:
